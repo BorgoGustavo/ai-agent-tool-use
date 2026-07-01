@@ -22,7 +22,7 @@ function toContent(result: unknown): string {
 }
 
 // Executa UMA chamada: valida args por Zod, roda mock ou execute, e captura QUALQUER erro
-// como resultado textual — nunca deixa uma ferramenta derrubar o loop do agente.
+// como resultado textual; nunca deixa uma ferramenta derrubar o loop do agente.
 async function runOneTool(
   tool: Tool | undefined,
   call: ToolCall,

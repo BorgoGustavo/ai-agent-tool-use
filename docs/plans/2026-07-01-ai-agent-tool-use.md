@@ -16,7 +16,7 @@ Estas regras valem para **todas** as tarefas (copiadas verbatim do spec / CLAUDE
 - **Mock-first:** `isMockMode()` = `process.env.MOCK === '1' || !process.env.OPENAI_API_KEY`. Sem chave, tudo roda offline e determinístico.
 - **Validação:** toda entrada de ferramenta é validada por Zod antes de executar.
 - **Sem framework de agente:** o loop é escrito à mão.
-- **APIs externas keyless:** Open-Meteo e Wikipedia REST — nenhuma chave além da `OPENAI_API_KEY` (opcional).
+- **APIs externas keyless:** Open-Meteo e Wikipedia REST, nenhuma chave além da `OPENAI_API_KEY` (opcional).
 - **Modelo default:** `process.env.OPENAI_MODEL ?? 'gpt-4o-mini'`.
 - **`MAX_STEPS` default:** 8.
 - **Comentários em PT**, explicando o "porquê", não o "o quê".
@@ -27,23 +27,23 @@ Estas regras valem para **todas** as tarefas (copiadas verbatim do spec / CLAUDE
 
 ## File Structure
 
-- `package.json`, `tsconfig.json` — scaffolding e scripts.
-- `src/config.ts` — `isMockMode()`.
-- `src/types.ts` — `Tool`, `ToolCall`, `ChatMessage`, `PlannerDecision`, `Planner`, `AgentStep`, `AgentResult`.
-- `src/tools/calcular.ts` — ferramenta `calcular` + avaliador seguro.
-- `src/tools/clima.ts` — ferramenta `buscar_clima` (Open-Meteo).
-- `src/tools/lembrete.ts` — ferramenta `criar_lembrete` (grava em `lembretes.json`).
-- `src/tools/web.ts` — ferramenta `buscar_web` (Wikipedia REST).
-- `src/tools/registry.ts` — array `tools`.
-- `src/llm/client.ts` — `OpenAIPlanner` + `toOpenAIMessages`.
-- `src/agent.ts` — `runAgent` (loop) + `runOneTool` + `MockPlanner` + `selectPlanner`.
-- `src/index.ts` — CLI.
-- `src/app.ts` — app Hono (`POST /api/agent` + estáticos).
-- `src/server.ts` — sobe o servidor.
-- `public/index.html` — chat da demo.
+- `package.json`, `tsconfig.json`: scaffolding e scripts.
+- `src/config.ts`: `isMockMode()`.
+- `src/types.ts`: `Tool`, `ToolCall`, `ChatMessage`, `PlannerDecision`, `Planner`, `AgentStep`, `AgentResult`.
+- `src/tools/calcular.ts`: ferramenta `calcular` + avaliador seguro.
+- `src/tools/clima.ts`: ferramenta `buscar_clima` (Open-Meteo).
+- `src/tools/lembrete.ts`: ferramenta `criar_lembrete` (grava em `lembretes.json`).
+- `src/tools/web.ts`: ferramenta `buscar_web` (Wikipedia REST).
+- `src/tools/registry.ts`: array `tools`.
+- `src/llm/client.ts`: `OpenAIPlanner` + `toOpenAIMessages`.
+- `src/agent.ts`: `runAgent` (loop) + `runOneTool` + `MockPlanner` + `selectPlanner`.
+- `src/index.ts`: CLI.
+- `src/app.ts`: app Hono (`POST /api/agent` + estáticos).
+- `src/server.ts`: sobe o servidor.
+- `public/index.html`: chat da demo.
 - `tests/config.test.ts`, `tests/tools.test.ts`, `tests/agent.test.ts`, `tests/planner.test.ts`, `tests/llm.test.ts`, `tests/app.test.ts`.
-- `samples/objetivos.txt` — objetivos de exemplo.
-- `README.md` — atualizado com exemplo real objetivo→passos→resultado.
+- `samples/objetivos.txt`: objetivos de exemplo.
+- `README.md`: atualizado com exemplo real objetivo→passos→resultado.
 
 ---
 
@@ -144,7 +144,7 @@ describe('isMockMode', () => {
 - [ ] **Step 5: Rodar o teste e ver falhar**
 
 Run: `npx vitest run tests/config.test.ts`
-Expected: FAIL — `Cannot find module '../src/config'`.
+Expected: FAIL: `Cannot find module '../src/config'`.
 
 - [ ] **Step 6: Criar `src/config.ts`**
 
@@ -263,7 +263,7 @@ describe('calcular', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run tests/tools.test.ts`
-Expected: FAIL — `Cannot find module '../src/tools/calcular'`.
+Expected: FAIL: `Cannot find module '../src/tools/calcular'`.
 
 - [ ] **Step 3: Criar `src/tools/calcular.ts`**
 
@@ -378,7 +378,7 @@ describe('buscar_clima', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run tests/tools.test.ts`
-Expected: FAIL — `Cannot find module '../src/tools/clima'`.
+Expected: FAIL: `Cannot find module '../src/tools/clima'`.
 
 - [ ] **Step 3: Criar `src/tools/clima.ts`**
 
@@ -483,7 +483,7 @@ describe('criar_lembrete', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run tests/tools.test.ts`
-Expected: FAIL — `Cannot find module '../src/tools/lembrete'`.
+Expected: FAIL: `Cannot find module '../src/tools/lembrete'`.
 
 - [ ] **Step 3: Criar `src/tools/lembrete.ts`**
 
@@ -572,7 +572,7 @@ describe('registry', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run tests/tools.test.ts`
-Expected: FAIL — `Cannot find module '../src/tools/web'`.
+Expected: FAIL: `Cannot find module '../src/tools/web'`.
 
 - [ ] **Step 3: Criar `src/tools/web.ts`**
 
@@ -717,7 +717,7 @@ describe('runAgent', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run tests/agent.test.ts`
-Expected: FAIL — `Cannot find module '../src/agent'`.
+Expected: FAIL: `Cannot find module '../src/agent'`.
 
 - [ ] **Step 3: Criar `src/agent.ts`**
 
@@ -745,7 +745,7 @@ function toContent(result: unknown): string {
 }
 
 // Executa UMA chamada: valida args por Zod, roda mock ou execute, e captura QUALQUER erro
-// como resultado textual — nunca deixa uma ferramenta derrubar o loop do agente.
+// como resultado textual; nunca deixa uma ferramenta derrubar o loop do agente.
 async function runOneTool(
   tool: Tool | undefined,
   call: ToolCall,
@@ -826,7 +826,7 @@ git -c commit.gpgsign=false commit -m "feat: loop do agente com tratamento de er
 
 - [ ] **Step 1: Escrever o teste que falha (`tests/llm.test.ts`)**
 
-Só a tradução de mensagens é testável sem API — é o que testamos.
+Só a tradução de mensagens é testável sem API, é o que testamos.
 
 ```ts
 import { describe, it, expect } from 'vitest'
@@ -854,7 +854,7 @@ describe('toOpenAIMessages', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run tests/llm.test.ts`
-Expected: FAIL — `Cannot find module '../src/llm/client'`.
+Expected: FAIL: `Cannot find module '../src/llm/client'`.
 
 - [ ] **Step 3: Criar `src/llm/client.ts`**
 
@@ -992,7 +992,7 @@ describe('MockPlanner', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run tests/planner.test.ts`
-Expected: FAIL — `MockPlanner`/`selectPlanner` não exportados por `../src/agent`.
+Expected: FAIL: `MockPlanner`/`selectPlanner` não exportados por `../src/agent`.
 
 - [ ] **Step 3: Adicionar imports no topo de `src/agent.ts`**
 
@@ -1129,7 +1129,7 @@ console.log(res.finalAnswer)
 
 if (res.stoppedReason === 'limite') console.error('\n[aviso: limite de passos atingido]')
 if (isMockMode()) {
-  console.error('[modo mock — planner e ferramentas simulados. Defina OPENAI_API_KEY no .env para o modo real.]')
+  console.error('[modo mock: planner e ferramentas simulados. Defina OPENAI_API_KEY no .env para o modo real.]')
 }
 ```
 
@@ -1196,7 +1196,7 @@ describe('POST /api/agent', () => {
 - [ ] **Step 2: Rodar e ver falhar**
 
 Run: `npx vitest run tests/app.test.ts`
-Expected: FAIL — `Cannot find module '../src/app'`.
+Expected: FAIL: `Cannot find module '../src/app'`.
 
 - [ ] **Step 3: Criar `src/app.ts`**
 
@@ -1342,7 +1342,7 @@ Substitua o conteúdo por (mantendo o tom do projeto #1; cole a saída real capt
 
 Um **agente de IA** que cumpre tarefas de múltiplos passos **chamando ferramentas reais**
 (function calling): ele decide qual ferramenta usar, executa, lê o resultado e segue até
-concluir o objetivo. O loop é escrito à mão — a mecânica fica transparente, sem framework.
+concluir o objetivo. O loop é escrito à mão: a mecânica fica transparente, sem framework.
 
 ## Como funciona
 
@@ -1352,16 +1352,16 @@ concluir o objetivo. O loop é escrito à mão — a mecânica fica transparente
 
 Ferramentas registradas:
 
-- `buscar_clima` — previsão do tempo via Open-Meteo (keyless).
-- `calcular` — avaliador aritmético seguro (sem `eval`).
-- `criar_lembrete` — grava um lembrete em `lembretes.json`.
-- `buscar_web` — busca na Wikipedia (keyless).
+- `buscar_clima`: previsão do tempo via Open-Meteo (keyless).
+- `calcular`: avaliador aritmético seguro (sem `eval`).
+- `criar_lembrete`: grava um lembrete em `lembretes.json`.
+- `buscar_web`: busca na Wikipedia (keyless).
 
 ## Rodando
 
 ```bash
 npm install
-# modo mock (offline, determinístico — não precisa de chave):
+# modo mock (offline, determinístico, não precisa de chave):
 MOCK=1 npm run dev -- "Qual a previsão pra São Paulo amanhã? Se for chover, cria um lembrete pra levar guarda-chuva."
 # modo real: copie .env.example para .env e coloque OPENAI_API_KEY
 npm run serve   # demo web em http://localhost:3000
@@ -1376,7 +1376,7 @@ npm run serve   # demo web em http://localhost:3000
 ## Modos
 
 - **Mock (padrão sem chave):** um planner por regras encadeia as ferramentas usando seus
-  mocks — 100% offline e determinístico. É o que os testes exercitam.
+  mocks, 100% offline e determinístico. É o que os testes exercitam.
 - **Real (`OPENAI_API_KEY`):** o modelo decide as ferramentas via function calling e elas
   executam de verdade (Open-Meteo e Wikipedia são keyless, então rodam sem custo).
 
@@ -1404,7 +1404,7 @@ Só se houver uma `OPENAI_API_KEY` disponível:
 cp .env.example .env   # e edite colocando a chave
 npm run dev -- "Quanto é 15% de 340 e qual a capital da França?"
 ```
-Expected: o agente chama `calcular` e `buscar_web` de verdade e responde. (Passo opcional — o projeto é mock-first.)
+Expected: o agente chama `calcular` e `buscar_web` de verdade e responde. (Passo opcional, o projeto é mock-first.)
 
 - [ ] **Step 6: Commit**
 
@@ -1434,5 +1434,5 @@ git -c commit.gpgsign=false commit -m "docs: README com exemplo real e objetivos
 
 **2. Placeholder scan:** o único placeholder intencional é `<COLE AQUI A SAÍDA REAL...>` no README, preenchido no Step 1 da Task 11 com saída capturada. Sem TODO/TBD em código.
 
-**3. Type consistency:** `Tool`, `ToolCall`, `ChatMessage`, `PlannerDecision`, `Planner`, `AgentStep`, `AgentResult` definidos na Task 1 e usados com as mesmas assinaturas em todas as tarefas. `runAgent(objetivo, opts)` — `planner` obrigatório na Task 6, opcional a partir da Task 8 (mudança explícita e testada). `MockPlanner`/`OpenAIPlanner`/`selectPlanner` consistentes entre Tasks 7 e 8.
+**3. Type consistency:** `Tool`, `ToolCall`, `ChatMessage`, `PlannerDecision`, `Planner`, `AgentStep`, `AgentResult` definidos na Task 1 e usados com as mesmas assinaturas em todas as tarefas. `runAgent(objetivo, opts)`: `planner` obrigatório na Task 6, opcional a partir da Task 8 (mudança explícita e testada). `MockPlanner`/`OpenAIPlanner`/`selectPlanner` consistentes entre Tasks 7 e 8.
 ```

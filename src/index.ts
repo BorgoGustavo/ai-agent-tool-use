@@ -23,5 +23,5 @@ console.log(res.finalAnswer)
 
 if (res.stoppedReason === 'limite') console.error('\n[aviso: limite de passos atingido]')
 if (isMockMode()) {
-  console.error('[modo mock — planner e ferramentas simulados. Defina OPENAI_API_KEY no .env para o modo real.]')
+  console.error('[modo mock: planner e ferramentas simulados. Defina OPENAI_API_KEY no .env para o modo real.]')
 }

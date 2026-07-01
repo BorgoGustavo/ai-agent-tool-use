@@ -1,4 +1,4 @@
-# Design — ai-agent-tool-use (v1)
+# Design: ai-agent-tool-use (v1)
 
 > Peça de portfólio. Agente de IA que cumpre objetivos de múltiplos passos chamando
 > ferramentas reais (function calling), com loop escrito à mão para deixar a mecânica
@@ -62,7 +62,7 @@ samples/            # objetivos de exemplo
 
 ## Abstração de ferramenta (`types.ts`)
 
-Toda ferramenta implementa a mesma interface — auto-contida, testável isolada:
+Toda ferramenta implementa a mesma interface, auto-contida, testável isolada:
 
 ```ts
 interface Tool<A> {
@@ -107,9 +107,9 @@ Sem OpenAI não há modelo pra *decidir* as tools, então o modo mock precisa de
 
 - **Modo real** (`OPENAI_API_KEY` presente e `MOCK` desligado): planner = OpenAI; tools
   executam de verdade (Open-Meteo/Wikipedia são keyless, então rodam sem custo).
-- **Modo mock** (`MOCK=1` ou sem `OPENAI_API_KEY`): **planner mock por regras** — inspeciona
+- **Modo mock** (`MOCK=1` ou sem `OPENAI_API_KEY`): **planner mock por regras**, inspeciona
   o objetivo (ex.: contém "clima"/"previsão" + "cho/chuva"/"lembrete") e emite uma sequência
-  fixa de tool_calls; as tools usam seus `mock`. Fica **100% offline e determinístico** — é
+  fixa de tool_calls; as tools usam seus `mock`. Fica **100% offline e determinístico**, é
   o que os testes exercitam. `isMockMode()` replica a regra do projeto #1
   (`MOCK === '1' || !OPENAI_API_KEY`).
 

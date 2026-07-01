@@ -2,7 +2,7 @@
 
 Um **agente de IA** que cumpre tarefas de múltiplos passos **chamando ferramentas reais**
 (function calling): ele decide qual ferramenta usar, executa, lê o resultado e segue até
-concluir o objetivo. O loop é escrito à mão — a mecânica fica transparente, sem framework.
+concluir o objetivo. O loop é escrito à mão: a mecânica fica transparente, sem framework.
 
 ## Como funciona
 
@@ -12,16 +12,16 @@ concluir o objetivo. O loop é escrito à mão — a mecânica fica transparente
 
 Ferramentas registradas:
 
-- `buscar_clima` — previsão do tempo via Open-Meteo (keyless).
-- `calcular` — avaliador aritmético seguro (sem `eval`).
-- `criar_lembrete` — grava um lembrete em `lembretes.json`.
-- `buscar_web` — busca na Wikipedia (keyless).
+- `buscar_clima`: previsão do tempo via Open-Meteo (keyless).
+- `calcular`: avaliador aritmético seguro (sem `eval`).
+- `criar_lembrete`: grava um lembrete em `lembretes.json`.
+- `buscar_web`: busca na Wikipedia (keyless).
 
 ## Rodando
 
 ```bash
 npm install
-# modo mock (offline, determinístico — não precisa de chave):
+# modo mock (offline, determinístico, não precisa de chave):
 MOCK=1 npm run dev -- "Qual a previsão pra São Paulo amanhã? Se for chover, cria um lembrete pra levar guarda-chuva."
 # modo real: copie .env.example para .env e coloque OPENAI_API_KEY
 npm run serve   # demo web em http://localhost:3000
@@ -44,13 +44,13 @@ Objetivo: *"Qual a previsão pra São Paulo amanhã? Se for chover, cria um lemb
 Objetivo processado (modo mock) usando: buscar_clima, criar_lembrete.
 ```
 
-O agente consulta o clima, vê que vai chover e **decide** encadear a criação do lembrete —
+O agente consulta o clima, vê que vai chover e **decide** encadear a criação do lembrete,
 o passo condicional que mostra o agente raciocinando sobre o resultado, não só executando.
 
 ## Modos
 
 - **Mock (padrão sem chave):** um planner por regras encadeia as ferramentas usando seus
-  mocks — 100% offline e determinístico. É o que os testes exercitam.
+  mocks, 100% offline e determinístico. É o que os testes exercitam.
 - **Real (`OPENAI_API_KEY`):** o modelo decide as ferramentas via function calling e elas
   executam de verdade (Open-Meteo e Wikipedia são keyless, então rodam sem custo).
 

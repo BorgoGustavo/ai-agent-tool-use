@@ -1,4 +1,4 @@
-# Plano — ai-agent-tool-use
+# Plano: ai-agent-tool-use
 
 > Rascunho de alto nível. Será detalhado (escopo final, arquitetura, passos) quando
 > iniciarmos este projeto, após concluir o `structured-extraction-llm`.
