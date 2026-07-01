@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { calcular } from '../src/tools/calcular'
 import { clima } from '../src/tools/clima'
 import { lembrete } from '../src/tools/lembrete'
+import { web } from '../src/tools/web'
+import { tools } from '../src/tools/registry'
 
 describe('calcular', () => {
   it('avalia porcentagem "15% de 340" = 51', () => {
@@ -36,5 +38,25 @@ describe('criar_lembrete', () => {
   })
   it('rejeita args sem texto', () => {
     expect(lembrete.parameters.safeParse({}).success).toBe(false)
+  })
+})
+
+describe('buscar_web', () => {
+  it('mock retorna lista de resultados', () => {
+    const r = web.mock({ consulta: 'capital da França' }) as any
+    expect(Array.isArray(r.resultados)).toBe(true)
+    expect(r.resultados.length).toBeGreaterThan(0)
+    expect(typeof r.resultados[0].titulo).toBe('string')
+  })
+  it('rejeita args sem consulta', () => {
+    expect(web.parameters.safeParse({}).success).toBe(false)
+  })
+})
+
+describe('registry', () => {
+  it('expõe as 4 ferramentas com nomes esperados', () => {
+    expect(tools.map(t => t.name).sort()).toEqual(
+      ['buscar_clima', 'buscar_web', 'calcular', 'criar_lembrete'],
+    )
   })
 })
