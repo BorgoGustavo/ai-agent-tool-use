@@ -3,9 +3,10 @@ import type { Tool } from '../types'
 
 const params = z.object({
   cidade: z.string().describe('Nome da cidade, ex.: "São Paulo"'),
-  // optional (não default) para que os tipos de entrada e saída do schema coincidam,
-  // mantendo o schema atribuível a Tool<Args>. O default é aplicado no código.
-  dia: z.enum(['hoje', 'amanha']).optional().describe('Dia da previsão (padrão: amanha)'),
+  // nullable().optional() em vez de default: os tipos de entrada e saída coincidem (schema
+  // atribuível a Tool<Args>) e o strict mode da OpenAI aceita (campo required aceitando null).
+  // O default 'amanha' é aplicado no código.
+  dia: z.enum(['hoje', 'amanha']).nullable().optional().describe('Dia da previsão (padrão: amanha)'),
 })
 type Args = z.infer<typeof params>
 

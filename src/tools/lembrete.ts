@@ -4,7 +4,8 @@ import type { Tool } from '../types'
 
 const params = z.object({
   texto: z.string().min(1).describe('O que lembrar, ex.: "levar guarda-chuva"'),
-  quando: z.string().optional().describe('Quando lembrar, ex.: "amanhã de manhã"'),
+  // nullable().optional() para compatibilidade com o strict mode da OpenAI (required + null).
+  quando: z.string().nullable().optional().describe('Quando lembrar, ex.: "amanhã de manhã"'),
 })
 type Args = z.infer<typeof params>
 
