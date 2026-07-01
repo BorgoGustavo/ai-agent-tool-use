@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ai-agent-tool-use</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #111; }
+    h1 { font-size: 1.3rem; }
+    form { display: flex; gap: .5rem; margin: 1rem 0; }
+    input { flex: 1; padding: .6rem; font-size: 1rem; }
+    button { padding: .6rem 1rem; font-size: 1rem; cursor: pointer; }
+    .step { border: 1px solid #ddd; border-radius: 8px; padding: .6rem .8rem; margin: .5rem 0; }
+    .tool { font-weight: 600; }
+    .err { color: #b00; }
+    pre { background: #f6f6f6; padding: .5rem; border-radius: 6px; overflow-x: auto; margin: .3rem 0 0; }
+    .answer { border-left: 3px solid #0a66c2; padding-left: .8rem; margin-top: 1rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Agente com uso de ferramentas</h1>
+  <p>Dê um objetivo. O agente encadeia ferramentas (clima, cálculo, lembrete, busca) e mostra cada passo.</p>
+  <form id="f">
+    <input id="obj" value="Qual a previsão pra São Paulo amanhã? Se for chover, cria um lembrete pra levar guarda-chuva." />
+    <button type="submit">Rodar</button>
+  </form>
+  <div id="out"></div>
+  <script>
+    const f = document.getElementById('f')
+    const out = document.getElementById('out')
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      out.innerHTML = 'Rodando…'
+      const objetivo = document.getElementById('obj').value
+      const r = await fetch('/api/agent', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ objetivo }),
+      })
+      const data = await r.json()
+      if (data.error) { out.innerHTML = '<p class="err">' + data.error + '</p>'; return }
+      const steps = data.steps.map((s, i) =>
+        '<div class="step"><div class="tool ' + (s.isError ? 'err' : '') + '">[passo ' + (i + 1) + '] ' + s.tool + (s.isError ? ' (erro)' : '') + '</div>'
+        + '<pre>args: ' + JSON.stringify(s.args) + '\n→ ' + JSON.stringify(s.result) + '</pre></div>'
+      ).join('')
+      out.innerHTML = steps + '<div class="answer">' + data.finalAnswer + '</div>'
+    })
+  </script>
+</body>
+</html>
