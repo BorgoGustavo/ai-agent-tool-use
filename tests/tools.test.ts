@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { calcular } from '../src/tools/calcular'
 import { clima } from '../src/tools/clima'
+import { lembrete } from '../src/tools/lembrete'
 
 describe('calcular', () => {
   it('avalia porcentagem "15% de 340" = 51', () => {
@@ -23,5 +24,17 @@ describe('buscar_clima', () => {
   })
   it('rejeita args sem cidade', () => {
     expect(clima.parameters.safeParse({ dia: 'amanha' }).success).toBe(false)
+  })
+})
+
+describe('criar_lembrete', () => {
+  it('mock retorna ok e não escreve em disco', () => {
+    const r = lembrete.mock({ texto: 'levar guarda-chuva' }) as any
+    expect(r.ok).toBe(true)
+    expect(r.lembrete.texto).toBe('levar guarda-chuva')
+    expect(r.lembrete.quando).toBeNull()
+  })
+  it('rejeita args sem texto', () => {
+    expect(lembrete.parameters.safeParse({}).success).toBe(false)
   })
 })
