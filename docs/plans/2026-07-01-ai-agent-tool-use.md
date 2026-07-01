@@ -1,6 +1,6 @@
 # ai-agent-tool-use Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Nota:** plano executado tarefa a tarefa; cada passo usa checkbox (`- [ ]`) para acompanhamento.
 
 **Goal:** Construir um agente de IA que cumpre objetivos multi-passo chamando ferramentas reais (function calling), com loop escrito à mão, exposto por CLI e por uma demo web.
 
@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-Estas regras valem para **todas** as tarefas (copiadas verbatim do spec / CLAUDE.md):
+Estas regras valem para **todas** as tarefas:
 
 - **Provider:** OpenAI apenas. Não introduzir outros providers.
 - **Mock-first:** `isMockMode()` = `process.env.MOCK === '1' || !process.env.OPENAI_API_KEY`. Sem chave, tudo roda offline e determinístico.
@@ -20,7 +20,6 @@ Estas regras valem para **todas** as tarefas (copiadas verbatim do spec / CLAUDE
 - **Modelo default:** `process.env.OPENAI_MODEL ?? 'gpt-4o-mini'`.
 - **`MAX_STEPS` default:** 8.
 - **Comentários em PT**, explicando o "porquê", não o "o quê".
-- **Zero atribuição a IA:** nenhuma menção a assistente de IA em commits, código, PR ou docs. **NÃO** adicionar trailer `Co-Authored-By`.
 - **Identidade de commit (obrigatória):** `user.name = Gustavo Borgo`, `user.email = 258350421+BorgoGustavo@users.noreply.github.com` (já configurada localmente neste repo). Rodar `git` com `-c commit.gpgsign=false`.
 
 ---
