@@ -3,7 +3,9 @@ import type { Tool } from '../types'
 
 const params = z.object({
   cidade: z.string().describe('Nome da cidade, ex.: "São Paulo"'),
-  dia: z.enum(['hoje', 'amanha']).default('amanha').describe('Dia da previsão'),
+  // optional (não default) para que os tipos de entrada e saída do schema coincidam,
+  // mantendo o schema atribuível a Tool<Args>. O default é aplicado no código.
+  dia: z.enum(['hoje', 'amanha']).optional().describe('Dia da previsão (padrão: amanha)'),
 })
 type Args = z.infer<typeof params>
 
@@ -18,6 +20,7 @@ interface Previsao {
 
 // Open-Meteo é keyless. Dois passos: geocoding (cidade → lat/lon) e forecast diário.
 async function buscarPrevisao({ cidade, dia }: Args): Promise<Previsao> {
+  const diaEfetivo = dia ?? 'amanha'
   const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cidade)}&count=1&language=pt&format=json`
   const geo = (await (await fetch(geoUrl)).json()) as { results?: { latitude: number; longitude: number; name: string }[] }
   const local = geo.results?.[0]
@@ -27,13 +30,13 @@ async function buscarPrevisao({ cidade, dia }: Args): Promise<Previsao> {
   const f = (await (await fetch(fUrl)).json()) as {
     daily?: { precipitation_probability_max: number[]; temperature_2m_max: number[]; temperature_2m_min: number[] }
   }
-  const idx = dia === 'hoje' ? 0 : 1
+  const idx = diaEfetivo === 'hoje' ? 0 : 1
   const d = f.daily
   if (!d) throw new Error('previsão indisponível')
   const chanceChuvaPct = d.precipitation_probability_max[idx] ?? 0
   return {
     cidade: local.name,
-    dia,
+    dia: diaEfetivo,
     chanceChuvaPct,
     tempMaxC: d.temperature_2m_max[idx] ?? 0,
     tempMinC: d.temperature_2m_min[idx] ?? 0,
@@ -48,6 +51,6 @@ export const clima: Tool<Args> = {
   execute: buscarPrevisao,
   // Mock determinístico: sempre "vai chover" para exercitar o passo condicional da demo.
   mock({ cidade, dia }): Previsao {
-    return { cidade, dia, chanceChuvaPct: 80, tempMaxC: 22, tempMinC: 16, vaiChover: true }
+    return { cidade, dia: dia ?? 'amanha', chanceChuvaPct: 80, tempMaxC: 22, tempMinC: 16, vaiChover: true }
   },
 }
